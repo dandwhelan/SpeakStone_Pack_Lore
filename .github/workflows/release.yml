@@ -20,6 +20,10 @@ jobs:
 
       - name: Run BigWigs Packager
         uses: BigWigsMods/packager@v2
+        with:
+          # No CurseForge upload from here: this zip is about 650 MB and CurseForge's upload API refuses it (413), so
+          # every release run failed and sent an email. The zip goes on the GitHub release and is uploaded by hand.
+          args: -p 0
         env:
           CF_API_KEY: ${{ secrets.CF_API_KEY }}
           GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
